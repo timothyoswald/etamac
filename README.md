@@ -2,6 +2,8 @@
 
 Browser-based arithmetic practice game inspired by [ZetaMac](https://arithmetic.zetamac.com/). Built with React, TypeScript, and Vite — no backend required.
 
+**Play online:** https://timothyoswald.github.io/etamac/
+
 ## Run locally
 
 ```bash
@@ -9,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (usually http://localhost:5173/).
+Open the URL Vite prints (usually http://localhost:5173/etamac/).
 
 | Script | Description |
 |--------|-------------|
