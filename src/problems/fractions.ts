@@ -19,10 +19,19 @@ function toValue(fraction: Fraction): FractionValue {
   };
 }
 
+/**
+ * Random operand fraction that never simplifies to a whole number
+ * (e.g. rejects 20/20 → 1), so operands always display as fractions.
+ */
 function randomFraction(): Fraction {
-  const denominator = pickRandom(FRACTION_DENOMINATORS);
-  const numerator = randomInt(NUMERATOR_MIN, NUMERATOR_MAX);
-  return new Fraction(numerator, denominator).simplify();
+  for (;;) {
+    const denominator = pickRandom(FRACTION_DENOMINATORS);
+    const numerator = randomInt(NUMERATOR_MIN, NUMERATOR_MAX);
+    const fraction = new Fraction(numerator, denominator).simplify();
+    if (fraction.denominator > 1) {
+      return fraction;
+    }
+  }
 }
 
 function hasValidNumerator(fraction: Fraction): boolean {
@@ -117,6 +126,15 @@ export function generate(settings: Settings): Problem {
       !hasValidNumerator(triple.left) ||
       !hasValidNumerator(triple.right) ||
       !hasValidNumerator(triple.result)
+    ) {
+      continue;
+    }
+
+    // Operands must display as true fractions, never whole numbers.
+    // (Division derives left = result × right, which can collapse to a whole.)
+    if (
+      triple.left.simplify().denominator === 1 ||
+      triple.right.simplify().denominator === 1
     ) {
       continue;
     }
