@@ -131,6 +131,14 @@ export class Decimal {
     }
     const digits = String(abs).padStart(this.scale + 1, "0");
     const split = digits.length - this.scale;
-    return `${sign}${digits.slice(0, split)}.${digits.slice(split)}`;
+    let frac = digits.slice(split);
+    // Drop trailing zeros so 337.0 → 337 and 1.50 → 1.5
+    while (frac.endsWith("0")) {
+      frac = frac.slice(0, -1);
+    }
+    if (frac.length === 0) {
+      return `${sign}${digits.slice(0, split)}`;
+    }
+    return `${sign}${digits.slice(0, split)}.${frac}`;
   }
 }
